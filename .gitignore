@@ -31,3 +31,7 @@ htmlcov/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Postman workspace files
+.postman/
+postman/

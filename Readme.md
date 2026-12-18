@@ -36,3 +36,164 @@ Currently under development.
 ## Author
 
 Kshitij Kulkarni
+
+Day 2 – Custom User Model and Profile Management
+
+Objective
+
+Implement a scalable user management system using Django's custom authentication model and automatic profile management.
+
+Features Implemented
+
+Custom User model using Django's AbstractUser.
+
+Email-based authentication instead of username-based authentication.
+
+Custom User Manager for creating users and superusers.
+
+User Profile model with a one-to-one relationship.
+
+Automatic profile creation using Django signals.
+
+Custom Django admin configuration for users and profiles.
+
+Database migrations for the accounts application.
+
+Automated unit tests for user and profile management.
+
+Technologies Used
+
+Python
+
+Django
+
+Django ORM
+
+Django Authentication System
+
+Django Signals
+
+SQLite
+
+Git and GitHub
+
+Application Structure
+
+backend/
+├── accounts/
+│   ├── migrations/
+│   │   ├── __init__.py
+│   │   └── 0001_initial.py
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── managers.py
+│   ├── models.py
+│   ├── signals.py
+│   ├── tests.py
+│   └── views.py
+└── config/
+    └── settings.py
+
+Database Design
+
+Model
+
+Responsibility
+
+User
+
+Stores user identity and authentication information
+
+Profile
+
+Stores additional user-specific information
+
+Relationship: User → Profile (One-to-One)
+
+Database Migration
+
+python manage.py makemigrations
+python manage.py migrate
+python manage.py showmigrations
+
+Custom User Model Configuration
+
+AUTH_USER_MODEL = "accounts.User"
+
+Testing
+
+Automated tests were added to verify user and profile management functionality.
+
+Run the accounts tests using:
+
+python manage.py test accounts
+
+Check Django configuration using:
+
+python manage.py check
+
+Key Concepts Learned
+
+Custom authentication models
+
+Custom model managers
+
+Email-based authentication
+
+Password hashing
+
+One-to-one database relationships
+
+Django ORM
+
+Django signals and the post_save signal
+
+Database migrations
+
+Django admin customization
+
+Automated unit testing
+
+Day 2 Progress
+
+Create accounts application
+
+Implement custom User model
+
+Implement custom User Manager
+
+Create Profile model
+
+Implement Django signals
+
+Configure Django admin
+
+Generate initial database migration
+
+Write automated unit tests
+
+Commit changes using Git
+
+### Day 3 — User Registration API
+
+- Implemented user registration using Django REST Framework.
+- Created a custom registration ModelSerializer.
+- Added email normalisation and duplicate email validation.
+- Integrated Django's built-in password validators.
+- Implemented password confirmation and secure password hashing.
+- Added atomic database transactions.
+- Configured basic registration API throttling.
+- Implemented automatic profile creation through Django signals.
+- Added 13 automated registration API tests.
+
+**API Endpoint**
+
+`POST /api/auth/register/`
+
+**Expected HTTP Status Codes**
+
+- 201 Created — Successful registration
+- 400 Bad Request — Invalid registration data
+- 405 Method Not Allowed — Unsupported HTTP method
+- 429 Too Many Requests — Rate limit exceeded
