@@ -5,7 +5,14 @@ from rest_framework.permissions import AllowAny
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework import status
 
-from .serializers import RegisterSerializer
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
+
+from rest_framework.permissions import IsAuthenticated
+
+from .serializers import RegisterSerializer,LoginSerializer,UserSerializer,LogoutSerializer
 
 
 class RegisterView(APIView):
@@ -33,3 +40,65 @@ class RegisterView(APIView):
             status=status.HTTP_201_CREATED
         )
 
+class LoginView(TokenObtainPairView):
+
+    serializer_class = LoginSerializer
+
+    permission_classes = [AllowAny]
+
+    throttle_classes = [ScopedRateThrottle]
+
+    throttle_scope = "login"
+
+
+class RefreshView(TokenRefreshView):
+
+    permission_classes = [AllowAny]
+
+    throttle_classes = [ScopedRateThrottle]
+
+    throttle_scope = "token_refresh"
+
+class LogoutView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    throttle_classes = [ScopedRateThrottle]
+
+    throttle_scope = "logout"
+
+    def post(self, request):
+
+        serializer = LogoutSerializer(
+            data=request.data,
+            context={"request": request}
+        )
+
+        serializer.is_valid(
+            raise_exception=True
+        )
+
+        serializer.save()
+
+        return Response(
+            {
+                "message": "Logout successful"
+            },
+            status=status.HTTP_200_OK
+        )
+
+
+class CurrentUserView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        serializer = UserSerializer(
+            request.user
+        )
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_200_OK
+        )

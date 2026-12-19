@@ -197,3 +197,38 @@ Commit changes using Git
 - 400 Bad Request — Invalid registration data
 - 405 Method Not Allowed — Unsupported HTTP method
 - 429 Too Many Requests — Rate limit exceeded
+
+
+### Day 4 — JWT Authentication
+
+- Integrated Django REST Framework SimpleJWT.
+- Implemented email-based JWT login.
+- Configured access and refresh token lifetimes.
+- Implemented refresh-token rotation and blacklisting.
+- Added secure logout with refresh-token ownership validation.
+- Implemented authenticated current-user endpoint.
+- Configured authentication endpoint rate limiting.
+- Added a separate JWT signing key using environment variables.
+- Added 17 automated authentication and security tests.
+
+#### Authentication Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register/` | Register a new user |
+| POST | `/api/auth/login/` | Obtain access and refresh tokens |
+| POST | `/api/auth/refresh/` | Refresh and rotate tokens |
+| POST | `/api/auth/logout/` | Blacklist refresh token |
+| GET | `/api/auth/me/` | Retrieve authenticated user |
+
+#### Token Configuration
+
+- Access token lifetime: 15 minutes
+- Refresh token lifetime: 7 days
+- Refresh-token rotation: Enabled
+- Blacklisting after rotation: Enabled
+- Authentication scheme: Bearer JWT
+
+#### Known Limitations
+
+Logout revokes refresh tokens but does not immediately revoke existing access tokens. Production browser token storage, HTTPS, email verification and password reset will be addressed in subsequent development phases.

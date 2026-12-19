@@ -5,6 +5,13 @@ from django.db import IntegrityError, transaction
 
 from rest_framework import serializers
 
+from rest_framework_simplejwt.serializers import (
+    TokenObtainPairSerializer,
+)
+from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework_simplejwt.settings import api_settings
+
 
 User = get_user_model()
 
@@ -104,3 +111,84 @@ class RegisterSerializer(serializers.ModelSerializer):
             raise
 
         return user
+
+class UserSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = User
+
+        fields = [
+            "id",
+            "email",
+            "first_name",
+            "last_name",
+        ]
+
+        read_only_fields = fields
+
+
+class LoginSerializer(TokenObtainPairSerializer):
+
+    def validate(self, attrs):
+
+        attrs["email"] = attrs["email"].strip().lower()
+
+        data = super().validate(attrs)
+
+        data["user"] = UserSerializer(self.user).data
+
+        data["message"] = "Login successful"
+
+        return data
+
+class LogoutSerializer(serializers.Serializer):
+
+    refresh = serializers.CharField(
+        write_only=True,
+        trim_whitespace=False,
+        max_length=4096,
+    )
+
+    def validate_refresh(self, value):
+
+        try:
+            token = RefreshToken(value)
+
+        except TokenError:
+            raise serializers.ValidationError(
+                "Invalid, expired or blacklisted refresh token."
+            )
+
+        user = self.context["request"].user
+
+        token_user_id = token.get(
+            api_settings.USER_ID_CLAIM
+        )
+
+        current_user_id = getattr(
+            user,
+            api_settings.USER_ID_FIELD
+        )
+
+        if str(token_user_id) != str(current_user_id):
+
+            raise serializers.ValidationError(
+                "This refresh token does not belong to you."
+            )
+
+        return value
+
+    def save(self, **kwargs):
+
+        try:
+            token = RefreshToken(
+                self.validated_data["refresh"]
+            )
+
+            token.blacklist()
+
+        except TokenError:
+
+            raise serializers.ValidationError({
+                "refresh": "Invalid or expired refresh token."
+            })
