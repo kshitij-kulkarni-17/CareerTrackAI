@@ -48,7 +48,7 @@ INSTALLED_APPS = [
     #Third-party apps
     "rest_framework",
     "corsheaders",
-    
+    "jobs.apps.JobsConfig",
 
     #Local App
     "core",

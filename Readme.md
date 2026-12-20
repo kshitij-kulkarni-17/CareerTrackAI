@@ -267,3 +267,39 @@ Both endpoints require a valid JWT access token.
 #### Security
 
 Profile operations are restricted to the authenticated user. Email, password, administrative privileges and database identifiers cannot be modified through the profile endpoint.
+
+
+### Day 6 — Job Application Tracker Database Foundation
+
+- Created a dedicated Django jobs application.
+- Implemented the JobApplication database model.
+- Established a one-to-many relationship between users and job applications using ForeignKey.
+- Implemented TextChoices for application status, work mode, employment type, priority, source and currency.
+- Added decimal-based salary fields and application tracking information.
+- Implemented model-level validation and database-level salary constraints.
+- Added composite database indexes for user-specific queries.
+- Configured Django admin with search, filters, autocomplete and optimised related-object retrieval.
+- Created and applied initial database migrations.
+- Added 20 automated model tests.
+
+#### Supported Application Statuses
+
+Saved → Applied → Shortlisted → Interview → Offer → Accepted
+
+Rejected and Withdrawn statuses are also supported.
+
+#### Database Integrity
+
+- Job applications belong to registered users.
+- Related applications are deleted when their owner is deleted.
+- Negative salary values are prohibited.
+- Maximum salary cannot be lower than minimum salary.
+- Future application submission dates are rejected during model validation.
+
+#### Testing
+
+- Existing automated tests: 56
+- New model tests: 20
+- Total automated tests: 76
+
+REST API implementation will be introduced in the next development phase.
