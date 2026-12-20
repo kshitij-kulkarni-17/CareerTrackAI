@@ -12,7 +12,9 @@ from rest_framework_simplejwt.views import (
 
 from rest_framework.permissions import IsAuthenticated
 
-from .serializers import RegisterSerializer,LoginSerializer,UserSerializer,LogoutSerializer
+from rest_framework.generics import GenericAPIView
+
+from .serializers import RegisterSerializer,LoginSerializer,UserSerializer,LogoutSerializer,UserProfileSerializer
 
 
 class RegisterView(APIView):
@@ -97,6 +99,56 @@ class CurrentUserView(APIView):
         serializer = UserSerializer(
             request.user
         )
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_200_OK
+        )
+
+
+class UserProfileView(GenericAPIView):
+
+    serializer_class = UserProfileSerializer
+
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self):
+
+        user = self.request.user
+
+        self.check_object_permissions(
+            self.request,
+            user
+        )
+
+        return user
+
+    def get(self, request, *args, **kwargs):
+
+        user = self.get_object()
+
+        serializer = self.get_serializer(user)
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_200_OK
+        )
+
+    def patch(self, request, *args, **kwargs):
+
+        user = self.get_object()
+
+        serializer = self.get_serializer(
+            user,
+            data=request.data,
+            partial=True
+        )
+
+        serializer.is_valid(
+            raise_exception=True
+        )
+
+        serializer.save()
 
         return Response(
             serializer.data,

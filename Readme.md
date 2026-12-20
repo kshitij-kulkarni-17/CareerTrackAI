@@ -232,3 +232,38 @@ Commit changes using Git
 #### Known Limitations
 
 Logout revokes refresh tokens but does not immediately revoke existing access tokens. Production browser token storage, HTTPS, email verification and password reset will be addressed in subsequent development phases.
+
+### Day 5 — User Profile Management
+
+- Implemented authenticated profile retrieval and partial updates.
+- Created nested serializers for User and Profile models.
+- Implemented writable nested serialization.
+- Introduced Django REST Framework GenericAPIView.
+- Added field-level validation for phone numbers, experience and social URLs.
+- Implemented atomic database updates.
+- Enforced user-level data isolation using the authenticated request user.
+- Protected sensitive and administrative fields from unauthorised modification.
+- Added 17 automated profile management and security tests.
+
+#### Profile Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/auth/profile/` | Retrieve authenticated user's profile |
+| PATCH | `/api/auth/profile/` | Partially update authenticated user's profile |
+
+Both endpoints require a valid JWT access token.
+
+#### Profile Features
+
+- Personal information
+- Contact information
+- Education
+- Technical skills
+- Professional experience
+- Target job role
+- LinkedIn and GitHub URLs
+
+#### Security
+
+Profile operations are restricted to the authenticated user. Email, password, administrative privileges and database identifiers cannot be modified through the profile endpoint.

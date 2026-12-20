@@ -12,6 +12,11 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.settings import api_settings
 
+import re
+
+from urllib.parse import urlsplit
+
+from .models import Profile
 
 User = get_user_model()
 
@@ -192,3 +197,151 @@ class LogoutSerializer(serializers.Serializer):
             raise serializers.ValidationError({
                 "refresh": "Invalid or expired refresh token."
             })
+
+
+class ProfileSerializer(serializers.ModelSerializer):
+
+    class Meta:
+
+        model = Profile
+
+        fields = [
+            "phone_number",
+            "location",
+            "education",
+            "skills",
+            "experience_years",
+            "target_role",
+            "linkedin_url",
+            "github_url",
+            "created_at",
+            "updated_at",
+        ]
+
+        read_only_fields = [
+            "created_at",
+            "updated_at",
+        ]
+
+        extra_kwargs = {
+            "skills": {
+                "max_length": 2000
+            },
+            "experience_years": {
+                "min_value": 0,
+                "max_value": 60
+            },
+        }
+
+    def validate_phone_number(self, value):
+
+        if not value:
+            return value
+
+        normalized = re.sub(r"[\s()-]", "", value)
+
+        if not re.fullmatch(
+            r"\+?[0-9]{7,15}",
+            normalized
+        ):
+
+            raise serializers.ValidationError(
+                "Enter a valid phone number "
+                "containing 7 to 15 digits."
+            )
+
+        return normalized
+
+    def validate_linkedin_url(self, value):
+
+        if not value:
+            return value
+
+        parsed = urlsplit(value)
+
+        allowed_hosts = {
+            "linkedin.com",
+            "www.linkedin.com",
+        }
+
+        if (
+            parsed.scheme != "https"
+            or parsed.hostname not in allowed_hosts
+            or parsed.username is not None
+            or parsed.password is not None
+        ):
+
+            raise serializers.ValidationError(
+                "Enter a valid HTTPS LinkedIn URL."
+            )
+
+        return value
+
+    def validate_github_url(self, value):
+
+        if not value:
+            return value
+
+        parsed = urlsplit(value)
+
+        if (
+            parsed.scheme != "https"
+            or parsed.hostname != "github.com"
+            or parsed.username is not None
+            or parsed.password is not None
+        ):
+
+            raise serializers.ValidationError(
+                "Enter a valid HTTPS GitHub URL."
+            )
+
+        return value
+
+
+class UserProfileSerializer(serializers.ModelSerializer):
+
+    profile = ProfileSerializer()
+
+    class Meta:
+
+        model = User
+
+        fields = [
+            "id",
+            "email",
+            "first_name",
+            "last_name",
+            "profile",
+        ]
+
+        read_only_fields = [
+            "id",
+            "email",
+        ]
+
+    @transaction.atomic
+    def update(self, instance, validated_data):
+
+        profile_data = validated_data.pop(
+            "profile",
+            {}
+        )
+
+        instance = super().update(
+            instance,
+            validated_data
+        )
+
+        if profile_data:
+
+            profile, _ = Profile.objects.get_or_create(
+                user=instance
+            )
+
+            for attr, value in profile_data.items():
+
+                setattr(profile, attr, value)
+
+            profile.save()
+
+        return instance

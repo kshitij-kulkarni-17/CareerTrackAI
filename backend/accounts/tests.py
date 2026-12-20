@@ -3,6 +3,26 @@ from django.db import IntegrityError, transaction
 
 from .models import User, Profile
 
+from django.core.cache import cache
+from django.urls import reverse
+
+from rest_framework import status
+from rest_framework.test import APITestCase
+
+from datetime import timedelta
+
+from rest_framework_simplejwt.tokens import (
+    AccessToken,
+    RefreshToken,
+)
+
+from rest_framework_simplejwt.token_blacklist.models import (
+    BlacklistedToken,
+)
+
+
+
+
 class UserModelTests(TestCase):
 
     def setUp(self):
@@ -87,12 +107,6 @@ class UserModelTests(TestCase):
             ).exists()
         )
 
-
-from django.core.cache import cache
-from django.urls import reverse
-
-from rest_framework import status
-from rest_framework.test import APITestCase
 
 
 class RegistrationAPITests(APITestCase):
@@ -379,16 +393,7 @@ class RegistrationAPITests(APITestCase):
         )
 
 
-from datetime import timedelta
 
-from rest_framework_simplejwt.tokens import (
-    AccessToken,
-    RefreshToken,
-)
-
-from rest_framework_simplejwt.token_blacklist.models import (
-    BlacklistedToken,
-)
 
 
 class JWTAuthenticationTests(APITestCase):
@@ -775,4 +780,467 @@ class JWTAuthenticationTests(APITestCase):
             status.HTTP_429_TOO_MANY_REQUESTS
         )
 
+
+
+class UserProfileAPITests(APITestCase):
+
+    def setUp(self):
+
+        cache.clear()
+
+        self.user = User.objects.create_user(
+            email="profile@example.com",
+            password="ProfileSecure@4821",
+            first_name="Test",
+            last_name="User",
+        )
+
+        self.profile_url = reverse("user_profile")
+
+        self.access_token = str(
+            RefreshToken.for_user(self.user).access_token
+        )
+
+        self.client.credentials(
+            HTTP_AUTHORIZATION=f"Bearer {self.access_token}"
+        )
+
+    def tearDown(self):
+
+        cache.clear()
+
+    def test_get_profile_successfully(self):
+
+        response = self.client.get(self.profile_url)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        self.assertEqual(
+            response.data["email"],
+            self.user.email
+        )
+
+        self.assertIn("profile", response.data)
+
+        self.assertIn(
+            "skills",
+            response.data["profile"]
+        )
+
+    def test_get_profile_without_authentication(self):
+
+        self.client.credentials()
+
+        response = self.client.get(self.profile_url)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_401_UNAUTHORIZED
+        )
+
+    def test_patch_without_authentication(self):
+
+        self.client.credentials()
+
+        response = self.client.patch(
+            self.profile_url,
+            {"first_name": "Updated"},
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_401_UNAUTHORIZED
+        )
+
+    def test_update_user_name(self):
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "first_name": "Updated",
+                "last_name": "Name"
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        self.user.refresh_from_db()
+
+        self.assertEqual(
+            self.user.first_name,
+            "Updated"
+        )
+
+        self.assertEqual(
+            self.user.last_name,
+            "Name"
+        )
+
+    def test_update_nested_profile(self):
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "profile": {
+                    "location": "Bengaluru",
+                    "skills": "Python, Django, SQL",
+                    "experience_years": 1,
+                    "target_role": "Backend Developer"
+                }
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        profile = Profile.objects.get(user=self.user)
+
+        self.assertEqual(
+            profile.location,
+            "Bengaluru"
+        )
+
+        self.assertEqual(
+            profile.skills,
+            "Python, Django, SQL"
+        )
+
+        self.assertEqual(
+            profile.experience_years,
+            1
+        )
+
+        self.assertEqual(
+            profile.target_role,
+            "Backend Developer"
+        )
+
+    def test_partial_update_preserves_other_fields(self):
+
+        profile = self.user.profile
+
+        profile.location = "Bengaluru"
+
+        profile.skills = "Python, Django"
+
+        profile.save()
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "profile": {
+                    "location": "Hyderabad"
+                }
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        profile.refresh_from_db()
+
+        self.assertEqual(
+            profile.location,
+            "Hyderabad"
+        )
+
+        self.assertEqual(
+            profile.skills,
+            "Python, Django"
+        )
+
+    def test_invalid_phone_number(self):
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "profile": {
+                    "phone_number": "invalid-phone"
+                }
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST
+        )
+
+        self.assertIn(
+            "phone_number",
+            response.data["profile"]
+        )
+
+    def test_phone_number_normalization(self):
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "profile": {
+                    "phone_number": "+91 98765 43210"
+                }
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        profile = Profile.objects.get(user=self.user)
+
+        self.assertEqual(
+            profile.phone_number,
+            "+919876543210"
+        )
+
+    def test_negative_experience_rejected(self):
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "profile": {
+                    "experience_years": -1
+                }
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST
+        )
+
+    def test_excessive_experience_rejected(self):
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "profile": {
+                    "experience_years": 100
+                }
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST
+        )
+
+    def test_invalid_linkedin_url(self):
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "profile": {
+                    "linkedin_url":
+                        "https://linkedin.com.example.org/user"
+                }
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST
+        )
+
+    def test_invalid_github_url(self):
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "profile": {
+                    "github_url":
+                        "https://example.com/user"
+                }
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST
+        )
+
+    def test_valid_social_urls(self):
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "profile": {
+                    "github_url":
+                        "https://github.com/example",
+
+                    "linkedin_url":
+                        "https://www.linkedin.com/in/example"
+                }
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        profile = Profile.objects.get(user=self.user)
+
+        self.assertEqual(
+            profile.github_url,
+            "https://github.com/example"
+        )
+
+        self.assertEqual(
+            profile.linkedin_url,
+            "https://www.linkedin.com/in/example"
+        )
+
+    def test_restricted_fields_cannot_be_modified(self):
+
+        original_id = self.user.id
+
+        original_email = self.user.email
+
+        original_password = self.user.password
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "id": 99999,
+                "email": "changed@example.com",
+                "is_staff": True,
+                "is_superuser": True,
+                "password": "NewPassword123!"
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        self.user.refresh_from_db()
+
+        self.assertEqual(
+            self.user.id,
+            original_id
+        )
+
+        self.assertEqual(
+            self.user.email,
+            original_email
+        )
+
+        self.assertEqual(
+            self.user.password,
+            original_password
+        )
+
+        self.assertFalse(self.user.is_staff)
+
+        self.assertFalse(self.user.is_superuser)
+
+    def test_user_cannot_modify_another_users_profile(self):
+
+        another_user = User.objects.create_user(
+            email="anotherprofile@example.com",
+            password="AnotherSecure@4821"
+        )
+
+        another_profile = another_user.profile
+
+        another_profile.location = "Mumbai"
+
+        another_profile.save()
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "id": another_user.id,
+                "profile": {
+                    "user": another_user.id,
+                    "location": "Bengaluru"
+                }
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        another_profile.refresh_from_db()
+
+        self.assertEqual(
+            another_profile.location,
+            "Mumbai"
+        )
+
+        own_profile = Profile.objects.get(
+            user=self.user
+        )
+
+        self.assertEqual(
+            own_profile.location,
+            "Bengaluru"
+        )
+
+    def test_invalid_nested_data_does_not_update_user(self):
+
+        response = self.client.patch(
+            self.profile_url,
+            {
+                "first_name": "Changed",
+                "profile": {
+                    "experience_years": -10
+                }
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST
+        )
+
+        self.user.refresh_from_db()
+
+        self.assertEqual(
+            self.user.first_name,
+            "Test"
+        )
+
+    def test_sensitive_fields_not_exposed(self):
+
+        response = self.client.get(self.profile_url)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        self.assertNotIn("password", response.data)
+
+        self.assertNotIn("is_staff", response.data)
+
+        self.assertNotIn("is_superuser", response.data)
 

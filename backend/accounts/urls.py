@@ -6,6 +6,7 @@ from .views import (
     RefreshView,
     LogoutView,
     CurrentUserView,
+    UserProfileView,
 )
 
 
@@ -39,5 +40,11 @@ urlpatterns = [
         "me/",
         CurrentUserView.as_view(),
         name="current_user"
+    ),
+    
+    path(
+        "profile/",
+        UserProfileView.as_view(),
+        name="user_profile"
     ),
 ]
