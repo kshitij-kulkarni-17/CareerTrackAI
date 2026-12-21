@@ -303,3 +303,46 @@ Rejected and Withdrawn statuses are also supported.
 - Total automated tests: 76
 
 REST API implementation will be introduced in the next development phase.
+
+
+### Day 7 — Job Application CRUD REST APIs
+
+- Implemented JobApplicationSerializer using Django REST Framework ModelSerializer.
+- Added human-readable display fields for status, priority, work mode and employment type.
+- Implemented field-level and cross-field validation.
+- Added partial-update validation using existing model values.
+- Implemented ListCreateAPIView and RetrieveUpdateDestroyAPIView.
+- Configured JWT-protected job application endpoints.
+- Implemented user-specific querysets and automatic ownership assignment.
+- Protected application ownership against client-side manipulation.
+- Configured application-level URL routing and URL namespaces.
+- Tested CRUD operations, invalid inputs and cross-user access using Postman.
+- Added 32 automated API tests.
+
+#### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | /api/jobs/ | Create a job application |
+| GET | /api/jobs/ | List authenticated user's applications |
+| GET | /api/jobs/{id}/ | Retrieve a job application |
+| PUT | /api/jobs/{id}/ | Update a job application |
+| PATCH | /api/jobs/{id}/ | Partially update a job application |
+| DELETE | /api/jobs/{id}/ | Delete a job application |
+
+#### Security
+
+- All job application endpoints require JWT authentication.
+- Users can only access applications belonging to their accounts.
+- Application ownership is assigned automatically by the backend.
+- Ownership and timestamp fields are read-only.
+- Unauthorized cross-user object requests return HTTP 404.
+
+#### Automated Testing
+
+- Existing core and accounts tests: 56
+- Job application model tests: 20
+- Job application API tests: 32
+- Total automated tests: 108
+
+The next development phase will introduce DRF ViewSets, routers and further API architecture improvements.
