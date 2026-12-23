@@ -127,3 +127,21 @@ class JobApplicationSerializer(serializers.ModelSerializer):
             })
 
         return attrs
+
+
+
+class JobStatusUpdateSerializer(
+    serializers.ModelSerializer
+):
+
+    class Meta:
+
+        model = JobApplication
+
+        fields = ("status",)
+
+        extra_kwargs = {
+            "status": {
+                "required": True
+            }
+        }

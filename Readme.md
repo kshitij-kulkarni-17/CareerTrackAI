@@ -346,3 +346,51 @@ REST API implementation will be introduced in the next development phase.
 - Total automated tests: 108
 
 The next development phase will introduce DRF ViewSets, routers and further API architecture improvements.
+
+
+### Day 8 — DRF ViewSets, Routers and API Refactoring
+
+- Refactored existing generic API views into a consolidated JobApplicationViewSet.
+- Implemented all standard CRUD operations using Django REST Framework ModelViewSet.
+- Replaced manual URL routing with SimpleRouter.
+- Preserved existing public CRUD endpoints.
+- Implemented reusable IsOwner object-level permissions.
+- Retained JWT authentication, user-scoped querysets and automatic ownership assignment.
+- Added dynamic serializer selection using get_serializer_class().
+- Implemented a dedicated JobStatusUpdateSerializer.
+- Added custom collection-level and detail-level actions.
+- Implemented application summary statistics using conditional database aggregation.
+- Added active application filtering with pagination-compatible responses.
+- Optimized summary calculations into a single job application database query.
+- Preserved existing CRUD regression tests.
+- Added 24 automated tests for routers, custom actions, permissions and query efficiency.
+
+#### Custom API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/jobs/summary/ | Retrieve application statistics |
+| GET | /api/jobs/active/ | Retrieve active applications |
+| PATCH | /api/jobs/{id}/update-status/ | Update application status |
+
+#### Security
+
+- All job application endpoints require JWT authentication.
+- User-specific querysets prevent cross-user data exposure.
+- Reusable object-level permissions provide additional ownership verification.
+- Dedicated status serializers prevent modification of unrelated fields.
+- Unauthorized cross-user object requests return HTTP 404.
+
+#### Query Optimization
+
+Application summary statistics are calculated using Django ORM conditional aggregation rather than individual count queries for each status.
+
+#### Automated Testing
+
+- Core and account tests: 56
+- Job application model tests: 20
+- Job application CRUD API tests: 32
+- ViewSet and permission tests: 24
+- Total automated tests: 132
+
+The next development phase will introduce advanced filtering, searching, ordering and pagination.

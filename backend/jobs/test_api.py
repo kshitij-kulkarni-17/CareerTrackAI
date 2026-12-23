@@ -48,7 +48,7 @@ class JobApplicationAPITests(APITestCase):
     def setUp(self):
 
         self.list_url = reverse(
-            "jobs:job-list-create"
+            "jobs:job-list"
         )
 
         self.detail_url = reverse(

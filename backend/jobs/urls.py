@@ -1,27 +1,20 @@
 
-from django.urls import path
+from rest_framework.routers import SimpleRouter
 
-from .views import (
-    JobApplicationListCreateAPIView,
-    JobApplicationDetailAPIView,
-)
+from .views import JobApplicationViewSet
 
 
 app_name = "jobs"
 
 
-urlpatterns = [
+router = SimpleRouter()
 
-    path(
-        "",
-        JobApplicationListCreateAPIView.as_view(),
-        name="job-list-create"
-    ),
 
-    path(
-        "<int:pk>/",
-        JobApplicationDetailAPIView.as_view(),
-        name="job-detail"
-    ),
+router.register(
+    r"",
+    JobApplicationViewSet,
+    basename="job"
+)
 
-]
+
+urlpatterns = router.urls
