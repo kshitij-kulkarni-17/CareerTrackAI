@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "jobs.apps.JobsConfig",
+    "django_filters",
 
     #Local App
     "core",

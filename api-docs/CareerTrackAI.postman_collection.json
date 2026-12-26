@@ -1,0 +1,4781 @@
+{
+  "info": {
+    "_postman_id": "237dd5c9-c660-4da8-b70d-fcb20489d9cc",
+    "name": "CareerTrackAI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60949220",
+    "_collection_link": "https://go.postman.co/collection/60949220-237dd5c9-c660-4da8-b70d-fcb20489d9cc?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Test Invalid Data",
+      "item": [
+        {
+          "name": "Test A — Negative experience",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"profile\": {\r\n        \"experience_years\": -5\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "profile",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test B — Invalid phone number",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"profile\": {\r\n        \"phone_number\": \"abcdefgh\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "profile",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test C — Invalid GitHub domain",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"profile\": {\r\n        \"github_url\": \"https://example.com/user\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "profile",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test D — Invalid LinkedIn domain",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"profile\": {\r\n        \"linkedin_url\": \"https://linkedin.com.example.org/user\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "profile",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test E — Attempt to modify restricted fields",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"changed@example.com\",\r\n    \"is_staff\": true,\r\n    \"is_superuser\": true,\r\n    \"password\": \"{{unauthorized_password}}\",\r\n    \"id\": 9999\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "profile",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test F — Request without authentication",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"changed@example.com\",\r\n    \"is_staff\": true,\r\n    \"is_superuser\": true,\r\n    \"password\": \"{{unauthorized_password}}\",\r\n    \"id\": 9999\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "profile",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test F — Request without authentication",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"changed@example.com\",\r\n    \"is_staff\": true,\r\n    \"is_superuser\": true,\r\n    \"password\": \"{{unauthorized_password}}\",\r\n    \"id\": 9999\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "profile",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test G — Unsupported HTTP method",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "profile",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Job Applications",
+      "item": [
+        {
+          "name": "Test 8 — Test invalid input values",
+          "item": [
+            {
+              "name": "\"Empty company\" validation test",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"company_name\": \"\",\r\n    \"job_title\": \"Python Full Stack Developer\",\r\n    \"job_description\": \"Python, Django, React, REST API and PostgreSQL.\",\r\n    \"job_url\": \"https://example.com/jobs/python-developer\",\r\n    \"location\": \"Bengaluru\",\r\n    \"work_mode\": \"hybrid\",\r\n    \"employment_type\": \"full_time\",\r\n    \"status\": \"applied\",\r\n    \"priority\": \"high\",\r\n    \"source\": \"linkedin\",\r\n    \"salary_min\": \"400000.00\",\r\n    \"salary_max\": \"600000.00\",\r\n    \"currency\": \"INR\",\r\n    \"applied_date\": \"2026-12-21\",\r\n    \"application_deadline\": \"2027-01-15\",\r\n    \"notes\": \"Prepare Django and REST API interview questions.\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "\"Empty job title\" validation test",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"company_name\": \"Infosys\",\r\n    \"job_title\": \"\",\r\n    \"job_description\": \"Python, Django, React, REST API and PostgreSQL.\",\r\n    \"job_url\": \"https://example.com/jobs/python-developer\",\r\n    \"location\": \"Bengaluru\",\r\n    \"work_mode\": \"hybrid\",\r\n    \"employment_type\": \"full_time\",\r\n    \"status\": \"applied\",\r\n    \"priority\": \"high\",\r\n    \"source\": \"linkedin\",\r\n    \"salary_min\": \"400000.00\",\r\n    \"salary_max\": \"600000.00\",\r\n    \"currency\": \"INR\",\r\n    \"applied_date\": \"2026-12-21\",\r\n    \"application_deadline\": \"2027-01-15\",\r\n    \"notes\": \"Prepare Django and REST API interview questions.\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Custom Actions Copy",
+          "item": [
+            {
+              "name": "Test 1 — Create sample applications",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"company_name\": \"Infosys\",\r\n    \"job_title\": \"Python Developer\",\r\n    \"location\": \"Bengaluru\",\r\n    \"status\": \"applied\",\r\n    \"priority\": \"high\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 2 — Retrieve application summary",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Summary retrieved successfully\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "const response = pm.response.json();",
+                      "",
+                      "const statuses = [",
+                      "    \"saved\",",
+                      "    \"applied\",",
+                      "    \"shortlisted\",",
+                      "    \"interview\",",
+                      "    \"offer\",",
+                      "    \"accepted\",",
+                      "    \"rejected\",",
+                      "    \"withdrawn\"",
+                      "];",
+                      "",
+                      "pm.test(\"All status counts exist\", function () {",
+                      "",
+                      "    statuses.forEach(function (status) {",
+                      "",
+                      "        pm.expect(response)",
+                      "            .to.have.property(status);",
+                      "",
+                      "        pm.expect(response[status])",
+                      "            .to.be.a(\"number\")",
+                      "            .and.at.least(0);",
+                      "    });",
+                      "});",
+                      "",
+                      "pm.test(\"Total matches status counts\", function () {",
+                      "",
+                      "    const total = statuses.reduce(",
+                      "        (sum, status) => sum + response[status],",
+                      "        0",
+                      "    );",
+                      "",
+                      "    pm.expect(response.total).to.eql(total);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"total\": 4,\r\n    \"saved\": 1,\r\n    \"applied\": 1,\r\n    \"shortlisted\": 0,\r\n    \"interview\": 1,\r\n    \"offer\": 0,\r\n    \"accepted\": 0,\r\n    \"rejected\": 1,\r\n    \"withdrawn\": 0\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/summary/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "summary",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 3 — Retrieve active applications",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Active applications retrieved\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "const response = pm.response.json();",
+                      "",
+                      "const jobs = Array.isArray(response)",
+                      "    ? response",
+                      "    : response.results;",
+                      "",
+                      "const activeStatuses = [",
+                      "    \"applied\",",
+                      "    \"shortlisted\",",
+                      "    \"interview\",",
+                      "    \"offer\"",
+                      "];",
+                      "",
+                      "pm.test(\"Response is an array\", function () {",
+                      "    pm.expect(jobs).to.be.an(\"array\");",
+                      "});",
+                      "",
+                      "pm.test(\"Only active statuses returned\", function () {",
+                      "",
+                      "    jobs.forEach(function (job) {",
+                      "",
+                      "        pm.expect(activeStatuses)",
+                      "            .to.include(job.status);",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/active/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "active",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 4 — Update application status",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status updated successfully\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "const response = pm.response.json();",
+                      "",
+                      "pm.test(\"Correct application updated\", function () {",
+                      "",
+                      "    pm.expect(response.id).to.eql(",
+                      "        Number(pm.environment.get(\"job_id\"))",
+                      "    );",
+                      "});",
+                      "",
+                      "pm.test(\"Status is interview\", function () {",
+                      "",
+                      "    pm.expect(response.status)",
+                      "        .to.eql(\"interview\");",
+                      "});",
+                      "",
+                      "pm.test(\"Display status is correct\", function () {",
+                      "",
+                      "    pm.expect(response.status_display)",
+                      "        .to.eql(\"Interview\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"interview\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{job_id}}/update-status/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{job_id}}",
+                    "update-status",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 5 — Reject invalid status",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Invalid status rejected\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Status validation error exists\", function () {",
+                      "",
+                      "    pm.expect(pm.response.json())",
+                      "        .to.have.property(\"status\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"invalid_status\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{job_id}}/update-status/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{job_id}}",
+                    "update-status",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 6 — Reject missing status",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Invalid status rejected\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Status validation error exists\", function () {",
+                      "",
+                      "    pm.expect(pm.response.json())",
+                      "        .to.have.property(\"status\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 7 — Verify restricted field updates",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status update successful\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "const response = pm.response.json();",
+                      "",
+                      "pm.test(\"Status changed to offer\", function () {",
+                      "    pm.expect(response.status).to.eql(\"offer\");",
+                      "});",
+                      "",
+                      "pm.test(\"Company name remains unchanged\", function () {",
+                      "    pm.expect(response.company_name).to.eql(\"Infosys\");",
+                      "});",
+                      "",
+                      "pm.test(\"Application owner remains unchanged\", function () {",
+                      "    pm.expect(response.user).to.eql(3);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"offer\",\r\n    \"company_name\": \"Unauthorized Company Change\",\r\n    \"user\": 999999\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{job_id}}/update-status/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{job_id}}",
+                    "update-status",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 8 — Cross-user access protection",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cross-user status update denied\", function () {",
+                      "",
+                      "    pm.response.to.have.status(404);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{second_access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"rejected\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{job_id}}/update-status/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{job_id}}",
+                    "update-status",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 9A — Unauthenticated requests",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Unauthenticated request rejected\", function () {",
+                      "",
+                      "    pm.response.to.have.status(401);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/summary/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "summary",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 9B — Unauthenticated requests",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Unauthenticated request rejected\", function () {",
+                      "",
+                      "    pm.response.to.have.status(401);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/active/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "active",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 9C — Unauthenticated requests",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Unauthenticated request rejected\", function () {",
+                      "",
+                      "    pm.response.to.have.status(401);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"interview\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{id}/update-status/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{id}",
+                    "update-status",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 10 — Verify unsupported HTTP methods",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/summary/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "summary",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Filtering, Search and Pagination",
+          "item": [
+            {
+              "name": "Test 11 — Invalid parameter",
+              "item": [
+                {
+                  "name": "Test 11A — Invalid status",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Invalid status rejected\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "",
+                          "    pm.expect(pm.response.json())",
+                          "        .to.have.property(\"status\");",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{access_token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{base_url}}/api/jobs/?status=invalid_status",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "jobs",
+                        ""
+                      ],
+                      "query": [
+                        {
+                          "key": "status",
+                          "value": "invalid_status"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Test 11B — Invalid salary data type",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Invalid salary data type rejected\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "",
+                          "    pm.expect(pm.response.json())",
+                          "        .to.have.property(\"min_salary\");",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{access_token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{base_url}}/api/jobs/?min_salary=abc",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "jobs",
+                        ""
+                      ],
+                      "query": [
+                        {
+                          "key": "min_salary",
+                          "value": "abc"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Test 11C — Negative salary",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Negative salary rejected\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "",
+                          "    pm.expect(pm.response.json())",
+                          "        .to.have.property(\"min_salary\");",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{access_token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{base_url}}/api/jobs/?min_salary=-500",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "jobs",
+                        ""
+                      ],
+                      "query": [
+                        {
+                          "key": "min_salary",
+                          "value": "-500"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Test 11D — Invalid date",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Invalid date rejected\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "",
+                          "    pm.expect(pm.response.json())",
+                          "        .to.have.property(\"applied_from\");",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{access_token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{base_url}}/api/jobs/?applied_from=invalid-date",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "jobs",
+                        ""
+                      ],
+                      "query": [
+                        {
+                          "key": "applied_from",
+                          "value": "invalid-date"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Test 11E — Nonexistent page",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Nonexistent page rejected\", function () {",
+                          "    pm.response.to.have.status(404);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{access_token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{base_url}}/api/jobs/?page=999999",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "jobs",
+                        ""
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "999999"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Test 11F — Maximum page size",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Large page size request accepted\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});",
+                          "",
+                          "pm.test(\"Maximum page size respected\", function () {",
+                          "    const response = pm.response.json();",
+                          "",
+                          "    pm.expect(response.results.length)",
+                          "        .to.be.at.most(100);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{access_token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{base_url}}/api/jobs/?page_size=1000",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "jobs",
+                        ""
+                      ],
+                      "query": [
+                        {
+                          "key": "page_size",
+                          "value": "1000"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Test 11G — Unsupported ordering field",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Unsupported ordering field ignored\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "",
+                          "    pm.expect(pm.response.json().results)",
+                          "        .to.be.an(\"array\");",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{access_token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{base_url}}/api/jobs/?ordering=password",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "jobs",
+                        ""
+                      ],
+                      "query": [
+                        {
+                          "key": "ordering",
+                          "value": "password"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Test 11H — Search with no matching records",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Unmatched search returns empty results\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "",
+                          "    const response = pm.response.json();",
+                          "",
+                          "    pm.expect(response.count).to.eql(0);",
+                          "    pm.expect(response.next).to.eql(null);",
+                          "    pm.expect(response.previous).to.eql(null);",
+                          "    pm.expect(response.results).to.eql([]);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{access_token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{base_url}}/api/jobs/?search=nonexistentxyz",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "jobs",
+                        ""
+                      ],
+                      "query": [
+                        {
+                          "key": "search",
+                          "value": "nonexistentxyz"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Prepare Sample Records",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Sample application created successfully\", function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "",
+                      "pm.test(\"Application ID returned\", function () {",
+                      "    const response = pm.response.json();",
+                      "",
+                      "    pm.expect(response).to.have.property(\"id\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"company_name\": \"IBM\",\r\n    \"job_title\": \"Python Engineer\",\r\n    \"job_description\": \"Develop Python microservices and cloud applications.\",\r\n    \"location\": \"Bengaluru\",\r\n    \"work_mode\": \"hybrid\",\r\n    \"status\": \"offer\",\r\n    \"priority\": \"high\",\r\n    \"salary_min\": 800000,\r\n    \"salary_max\": 1200000,\r\n    \"applied_date\": \"2026-12-15\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "New Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Interview date updated successfully\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Interview date saved correctly\", function () {",
+                      "    const response = pm.response.json();",
+                      "",
+                      "    pm.expect(response.interview_date)",
+                      "        .to.eql(\"2026-12-28\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"interview_date\": \"2026-12-28\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{job_id}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{job_id}}",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 1 - Default Pagination",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Applications retrieved successfully\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "const response = pm.response.json();",
+                      "",
+                      "pm.test(\"Pagination structure is correct\", function () {",
+                      "    pm.expect(response).to.have.property(\"count\");",
+                      "    pm.expect(response).to.have.property(\"next\");",
+                      "    pm.expect(response).to.have.property(\"previous\");",
+                      "    pm.expect(response.results).to.be.an(\"array\");",
+                      "});",
+                      "",
+                      "pm.test(\"Default page size is respected\", function () {",
+                      "    pm.expect(response.results.length).to.be.at.most(10);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 2 — Filter by status",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status filter works\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "",
+                      "    const jobs = pm.response.json().results;",
+                      "",
+                      "    pm.expect(jobs.length).to.be.greaterThan(0);",
+                      "",
+                      "    jobs.forEach(function (job) {",
+                      "        pm.expect(job.status).to.eql(\"applied\");",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/?status=applied",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "applied"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 3 - Combined Filters",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Combined filters work\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "",
+                      "    const jobs = pm.response.json().results;",
+                      "",
+                      "    pm.expect(jobs.length).to.be.greaterThan(0);",
+                      "",
+                      "    jobs.forEach(function (job) {",
+                      "        pm.expect(job.status).to.eql(\"applied\");",
+                      "        pm.expect(job.priority).to.eql(\"high\");",
+                      "        pm.expect(job.work_mode).to.eql(\"hybrid\");",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/?status=applied&priority=high&work_mode=hybrid",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "applied"
+                    },
+                    {
+                      "key": "priority",
+                      "value": "high"
+                    },
+                    {
+                      "key": "work_mode",
+                      "value": "hybrid"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 4 — Partial company name filtering",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Company filter is case insensitive\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "",
+                      "    const jobs = pm.response.json().results;",
+                      "",
+                      "    pm.expect(jobs.length).to.be.greaterThan(0);",
+                      "",
+                      "    jobs.forEach(function (job) {",
+                      "        pm.expect(",
+                      "            job.company_name.toLowerCase()",
+                      "        ).to.include(\"info\");",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/?company=INFO",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "company",
+                      "value": "INFO"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 5 — Search across multiple fields",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Search returns matching applications\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "",
+                      "    const jobs = pm.response.json().results;",
+                      "",
+                      "    pm.expect(jobs.length).to.be.greaterThan(0);",
+                      "",
+                      "    jobs.forEach(function (job) {",
+                      "        const searchableText = [",
+                      "            job.company_name,",
+                      "            job.job_title,",
+                      "            job.job_description,",
+                      "            job.location",
+                      "        ].join(\" \").toLowerCase();",
+                      "",
+                      "        pm.expect(searchableText).to.include(\"python\");",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/?search=python",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "python"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 6 — Salary range filtering",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Salary range filter works\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "",
+                      "    const jobs = pm.response.json().results;",
+                      "",
+                      "    pm.expect(jobs.length).to.be.greaterThan(0);",
+                      "",
+                      "    jobs.forEach(function (job) {",
+                      "        pm.expect(job.salary_min).to.not.eql(null);",
+                      "        pm.expect(job.salary_max).to.not.eql(null);",
+                      "",
+                      "        pm.expect(Number(job.salary_min))",
+                      "            .to.be.at.least(500000);",
+                      "",
+                      "        pm.expect(Number(job.salary_max))",
+                      "            .to.be.at.most(1000000);",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/?min_salary=500000&max_salary=1000000",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "min_salary",
+                      "value": "500000"
+                    },
+                    {
+                      "key": "max_salary",
+                      "value": "1000000"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 7 — Date range filtering",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Application date filter works\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "",
+                      "    const jobs = pm.response.json().results;",
+                      "",
+                      "    pm.expect(jobs.length).to.be.greaterThan(0);",
+                      "",
+                      "    jobs.forEach(function (job) {",
+                      "        pm.expect(job.applied_date).to.be.a(\"string\");",
+                      "",
+                      "        const date = new Date(job.applied_date);",
+                      "",
+                      "        pm.expect(date.getTime()).to.be.at.least(",
+                      "            new Date(\"2026-12-01\").getTime()",
+                      "        );",
+                      "",
+                      "        pm.expect(date.getTime()).to.be.at.most(",
+                      "            new Date(\"2026-12-31\").getTime()",
+                      "        );",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/?applied_from=2026-12-01&applied_to=2026-12-31",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "applied_from",
+                      "value": "2026-12-01"
+                    },
+                    {
+                      "key": "applied_to",
+                      "value": "2026-12-31"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 8 — Custom boolean filtering Test 8A — Has interview",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 8B — No interview",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"No interview filter works\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "",
+                      "    const jobs = pm.response.json().results;",
+                      "",
+                      "    pm.expect(jobs.length).to.be.greaterThan(0);",
+                      "",
+                      "    jobs.forEach(function (job) {",
+                      "        pm.expect(job.interview_date).to.eql(null);",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/?has_interview=false",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "has_interview",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 9 — Salary ordering",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Salary ordering is descending\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "",
+                      "    const jobs = pm.response.json().results;",
+                      "",
+                      "    pm.expect(jobs.length).to.be.at.least(2);",
+                      "",
+                      "    jobs.forEach(function (job) {",
+                      "        pm.expect(job.salary_min).to.not.eql(null);",
+                      "    });",
+                      "",
+                      "    for (let i = 1; i < jobs.length; i++) {",
+                      "        pm.expect(",
+                      "            Number(jobs[i - 1].salary_min)",
+                      "        ).to.be.at.least(",
+                      "            Number(jobs[i].salary_min)",
+                      "        );",
+                      "    }",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/?ordering=-salary_min&min_salary=0",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "ordering",
+                      "value": "-salary_min"
+                    },
+                    {
+                      "key": "min_salary",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 10 — Custom page size,Test 10A — First page",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"First page retrieved successfully\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "const response = pm.response.json();",
+                      "",
+                      "pm.test(\"Custom page size works\", function () {",
+                      "    pm.expect(response.results.length).to.eql(2);",
+                      "});",
+                      "",
+                      "pm.test(\"First page has no previous page\", function () {",
+                      "    pm.expect(response.previous).to.eql(null);",
+                      "});",
+                      "",
+                      "pm.test(\"Next page is available\", function () {",
+                      "    pm.expect(response.next).to.not.eql(null);",
+                      "});",
+                      "",
+                      "if (pm.response.code === 200) {",
+                      "    const ids = response.results.map(job => job.id);",
+                      "",
+                      "    pm.environment.set(",
+                      "        \"page1_job_ids\",",
+                      "        JSON.stringify(ids)",
+                      "    );",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/?page_size=2&page=1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "page_size",
+                      "value": "2"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 10B — Second page",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Second page retrieved successfully\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "const response = pm.response.json();",
+                      "",
+                      "pm.test(\"Second page size is correct\", function () {",
+                      "    pm.expect(response.results.length).to.eql(2);",
+                      "});",
+                      "",
+                      "pm.test(\"Previous page is available\", function () {",
+                      "    pm.expect(response.previous).to.not.eql(null);",
+                      "});",
+                      "",
+                      "pm.test(\"Second page contains different applications\", function () {",
+                      "    const storedIds = pm.environment.get(\"page1_job_ids\");",
+                      "",
+                      "    pm.expect(storedIds).to.be.a(\"string\");",
+                      "",
+                      "    const firstPageIds = JSON.parse(storedIds);",
+                      "",
+                      "    const secondPageIds = response.results.map(",
+                      "        job => job.id",
+                      "    );",
+                      "",
+                      "    secondPageIds.forEach(function (id) {",
+                      "        pm.expect(firstPageIds).to.not.include(id);",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/?page_size=2&page=2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "page_size",
+                      "value": "2"
+                    },
+                    {
+                      "key": "page",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 12 — Active applications with filters",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Active applications retrieved successfully\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "const response = pm.response.json();",
+                      "",
+                      "pm.test(\"Active applications are paginated\", function () {",
+                      "    pm.expect(response).to.have.property(\"count\");",
+                      "    pm.expect(response).to.have.property(\"next\");",
+                      "    pm.expect(response).to.have.property(\"previous\");",
+                      "    pm.expect(response.results).to.be.an(\"array\");",
+                      "});",
+                      "",
+                      "pm.test(\"Active applications page size is respected\", function () {",
+                      "    pm.expect(response.results.length).to.be.at.most(2);",
+                      "});",
+                      "",
+                      "pm.test(\"Only high priority active applications returned\", function () {",
+                      "    const jobs = response.results;",
+                      "",
+                      "    pm.expect(jobs.length).to.be.greaterThan(0);",
+                      "",
+                      "    const activeStatuses = [",
+                      "        \"applied\",",
+                      "        \"interview\",",
+                      "        \"offer\"",
+                      "    ];",
+                      "",
+                      "    jobs.forEach(function (job) {",
+                      "        pm.expect(job.priority).to.eql(\"high\");",
+                      "",
+                      "        pm.expect(activeStatuses)",
+                      "            .to.include(job.status);",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/active/?priority=high&page_size=2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "active",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "priority",
+                      "value": "high"
+                    },
+                    {
+                      "key": "page_size",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 13 — User isolation",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Second user request successful\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Other user's applications are not exposed\", function () {",
+                      "    const response = pm.response.json();",
+                      "",
+                      "    pm.expect(response.count).to.eql(0);",
+                      "    pm.expect(response.results).to.eql([]);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{second_access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/?search=Infosys",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "Infosys"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 14 - Unauthenticated Request.",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Unauthenticated request rejected\", function () {",
+                      "    pm.response.to.have.status(401);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/?status=applied",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "applied"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "New Request",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Test 1 — Create a job application",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Job application created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.test(\"Application ID exists\", function () {",
+                  "        pm.expect(response).to.have.property(\"id\");",
+                  "    });",
+                  "",
+                  "    pm.test(\"Company name is correct\", function () {",
+                  "        pm.expect(response.company_name)",
+                  "            .to.eql(\"Infosys\");",
+                  "    });",
+                  "",
+                  "    pm.test(\"Status is applied\", function () {",
+                  "        pm.expect(response.status)",
+                  "            .to.eql(\"applied\");",
+                  "    });",
+                  "",
+                  "    pm.test(\"Display label is correct\", function () {",
+                  "        pm.expect(response.status_display)",
+                  "            .to.eql(\"Applied\");",
+                  "    });",
+                  "",
+                  "    pm.environment.set(",
+                  "        \"job_id\",",
+                  "        response.id",
+                  "    );",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"company_name\": \"Infosys\",\r\n    \"job_title\": \"Python Full Stack Developer\",\r\n    \"job_description\": \"Python, Django, React, REST API and PostgreSQL.\",\r\n    \"job_url\": \"https://example.com/jobs/python-developer\",\r\n    \"location\": \"Bengaluru\",\r\n    \"work_mode\": \"hybrid\",\r\n    \"employment_type\": \"full_time\",\r\n    \"status\": \"applied\",\r\n    \"priority\": \"high\",\r\n    \"source\": \"linkedin\",\r\n    \"salary_min\": \"400000.00\",\r\n    \"salary_max\": \"600000.00\",\r\n    \"currency\": \"INR\",\r\n    \"applied_date\": \"2026-12-21\",\r\n    \"application_deadline\": \"2027-01-15\",\r\n    \"notes\": \"Prepare Django and REST API interview questions.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 2 — List job applications",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Applications retrieved successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "const jobs = Array.isArray(response)",
+                  "    ? response",
+                  "    : response.results;",
+                  "",
+                  "pm.test(\"Response contains application list\", function () {",
+                  "    pm.expect(jobs).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"Created application exists\", function () {",
+                  "",
+                  "    const jobId = Number(",
+                  "        pm.environment.get(\"job_id\")",
+                  "    );",
+                  "",
+                  "    const exists = jobs.some(",
+                  "        job => job.id === jobId",
+                  "    );",
+                  "",
+                  "    pm.expect(exists).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 3 — Retrieve a single application",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Application retrieved successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Correct application retrieved\", function () {",
+                  "",
+                  "    pm.expect(response.id).to.eql(",
+                  "        Number(pm.environment.get(\"job_id\"))",
+                  "    );",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 4 — Update application status using PATCH",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Application updated successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Status updated to interview\", function () {",
+                  "    pm.expect(response.status).to.eql(\"interview\");",
+                  "});",
+                  "",
+                  "pm.test(\"Display status updated\", function () {",
+                  "    pm.expect(response.status_display)",
+                  "        .to.eql(\"Interview\");",
+                  "});",
+                  "",
+                  "pm.test(\"Company name remains unchanged\", function () {",
+                  "    pm.expect(response.company_name)",
+                  "        .to.eql(\"Infosys\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\": \"interview\",\r\n    \"notes\": \"Technical interview scheduled. Prepare Django ORM and SQL.\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 5 — Update application using PUT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PUT update successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Job title updated\", function () {",
+                  "    pm.expect(response.job_title)",
+                  "        .to.eql(\"Python Backend Developer\");",
+                  "});",
+                  "",
+                  "pm.test(\"Work mode updated\", function () {",
+                  "    pm.expect(response.work_mode)",
+                  "        .to.eql(\"onsite\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"company_name\": \"Infosys\",\r\n    \"job_title\": \"Python Backend Developer\",\r\n    \"job_description\": \"Django, DRF, PostgreSQL and Docker.\",\r\n    \"job_url\": \"https://example.com/jobs/backend\",\r\n    \"location\": \"Bengaluru\",\r\n    \"work_mode\": \"onsite\",\r\n    \"employment_type\": \"full_time\",\r\n    \"status\": \"interview\",\r\n    \"priority\": \"high\",\r\n    \"source\": \"linkedin\",\r\n    \"salary_min\": \"500000.00\",\r\n    \"salary_max\": \"700000.00\",\r\n    \"currency\": \"INR\",\r\n    \"applied_date\": \"2026-12-21\",\r\n    \"application_deadline\": \"2027-01-15\",\r\n    \"notes\": \"Updated job requirements.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 6 — Reject an invalid salary range",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid salary range rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Salary validation error returned\", function () {",
+                  "",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response)",
+                  "        .to.have.property(\"salary_max\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"company_name\": \"Test Company\",\r\n    \"job_title\": \"Python Developer\",\r\n    \"salary_min\": \"900000.00\",\r\n    \"salary_max\": \"500000.00\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 7 — Reject an invalid partial update",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"salary_min\": \"900000.00\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 9 — Unauthenticated access",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unauthenticated access rejected\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 10A — Register Second User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 10B — Second User Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Second user login successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.environment.set(",
+                  "        \"second_access_token\",",
+                  "        response.access",
+                  "    );",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"seconduser@example.com\",\r\n    \"password\": \"{{second_user_password}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 10C — Cross-user Retrieve Protection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cross-user access denied\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{second_access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 10D — Cross-user List Protection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Job list retrieved successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"First user's job is not visible\", function () {",
+                  "    const data = pm.response.json();",
+                  "",
+                  "    const jobs = Array.isArray(data)",
+                  "        ? data",
+                  "        : data.results;",
+                  "",
+                  "    const jobId = Number(pm.environment.get(\"job_id\"));",
+                  "",
+                  "    pm.expect(jobs.some(job => job.id === jobId))",
+                  "        .to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{second_access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 10E — Cross-user PUT Protection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cross-user PUT access denied\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{second_access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"company_name\": \"TCS\",\r\n    \"job_title\": \"Software Engineer\",\r\n    \"job_description\": \"Python and Django development\",\r\n    \"job_url\": \"https://example.com/jobs/software-engineer\",\r\n    \"location\": \"Bengaluru\",\r\n    \"work_mode\": \"hybrid\",\r\n    \"employment_type\": \"full_time\",\r\n    \"status\": \"applied\",\r\n    \"priority\": \"high\",\r\n    \"source\": \"linkedin\",\r\n    \"salary_min\": \"400000.00\",\r\n    \"salary_max\": \"600000.00\",\r\n    \"currency\": \"INR\",\r\n    \"applied_date\": \"2026-12-21\",\r\n    \"application_deadline\": \"2026-12-31\",\r\n    \"notes\": \"Cross-user security test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 10F — Cross-user PATCH Protection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cross-user PATCH access denied\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{second_access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\": \"rejected\",\r\n    \"priority\": \"low\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 10G — Cross-user DELETE Protection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cross-user DELETE access denied\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{second_access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "First User Application",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Original job application still exists\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 11 — Attempt to manipulate application ownership",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": 999999,\r\n    \"priority\": \"low\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 12 — Delete a job application",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Application deleted successfully\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.test(\"Response body is empty\", function () {",
+                  "    pm.expect(pm.response.text()).to.eql(\"\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Custom Actions",
+      "item": [
+        {
+          "name": "Test 1 — Create sample applications",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"company_name\": \"Infosys\",\r\n    \"job_title\": \"Python Developer\",\r\n    \"location\": \"Bengaluru\",\r\n    \"status\": \"applied\",\r\n    \"priority\": \"high\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 2 — Retrieve application summary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Summary retrieved successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "const statuses = [",
+                  "    \"saved\",",
+                  "    \"applied\",",
+                  "    \"shortlisted\",",
+                  "    \"interview\",",
+                  "    \"offer\",",
+                  "    \"accepted\",",
+                  "    \"rejected\",",
+                  "    \"withdrawn\"",
+                  "];",
+                  "",
+                  "pm.test(\"All status counts exist\", function () {",
+                  "",
+                  "    statuses.forEach(function (status) {",
+                  "",
+                  "        pm.expect(response)",
+                  "            .to.have.property(status);",
+                  "",
+                  "        pm.expect(response[status])",
+                  "            .to.be.a(\"number\")",
+                  "            .and.at.least(0);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Total matches status counts\", function () {",
+                  "",
+                  "    const total = statuses.reduce(",
+                  "        (sum, status) => sum + response[status],",
+                  "        0",
+                  "    );",
+                  "",
+                  "    pm.expect(response.total).to.eql(total);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"total\": 4,\r\n    \"saved\": 1,\r\n    \"applied\": 1,\r\n    \"shortlisted\": 0,\r\n    \"interview\": 1,\r\n    \"offer\": 0,\r\n    \"accepted\": 0,\r\n    \"rejected\": 1,\r\n    \"withdrawn\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/summary/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "summary",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 3 — Retrieve active applications",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Active applications retrieved\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "const jobs = Array.isArray(response)",
+                  "    ? response",
+                  "    : response.results;",
+                  "",
+                  "const activeStatuses = [",
+                  "    \"applied\",",
+                  "    \"shortlisted\",",
+                  "    \"interview\",",
+                  "    \"offer\"",
+                  "];",
+                  "",
+                  "pm.test(\"Response is an array\", function () {",
+                  "    pm.expect(jobs).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"Only active statuses returned\", function () {",
+                  "",
+                  "    jobs.forEach(function (job) {",
+                  "",
+                  "        pm.expect(activeStatuses)",
+                  "            .to.include(job.status);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/active/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "active",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 4 — Update application status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status updated successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Correct application updated\", function () {",
+                  "",
+                  "    pm.expect(response.id).to.eql(",
+                  "        Number(pm.environment.get(\"job_id\"))",
+                  "    );",
+                  "});",
+                  "",
+                  "pm.test(\"Status is interview\", function () {",
+                  "",
+                  "    pm.expect(response.status)",
+                  "        .to.eql(\"interview\");",
+                  "});",
+                  "",
+                  "pm.test(\"Display status is correct\", function () {",
+                  "",
+                  "    pm.expect(response.status_display)",
+                  "        .to.eql(\"Interview\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\": \"interview\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/update-status/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                "update-status",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 5 — Reject invalid status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid status rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Status validation error exists\", function () {",
+                  "",
+                  "    pm.expect(pm.response.json())",
+                  "        .to.have.property(\"status\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\": \"invalid_status\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/update-status/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                "update-status",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 6 — Reject missing status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid status rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Status validation error exists\", function () {",
+                  "",
+                  "    pm.expect(pm.response.json())",
+                  "        .to.have.property(\"status\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 7 — Verify restricted field updates",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status update successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Status changed to offer\", function () {",
+                  "    pm.expect(response.status).to.eql(\"offer\");",
+                  "});",
+                  "",
+                  "pm.test(\"Company name remains unchanged\", function () {",
+                  "    pm.expect(response.company_name).to.eql(\"Infosys\");",
+                  "});",
+                  "",
+                  "pm.test(\"Application owner remains unchanged\", function () {",
+                  "    pm.expect(response.user).to.eql(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\": \"offer\",\r\n    \"company_name\": \"Unauthorized Company Change\",\r\n    \"user\": 999999\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/update-status/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                "update-status",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 8 — Cross-user access protection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cross-user status update denied\", function () {",
+                  "",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{second_access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\": \"rejected\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{job_id}}/update-status/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{job_id}}",
+                "update-status",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 9A — Unauthenticated requests",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unauthenticated request rejected\", function () {",
+                  "",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/summary/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "summary",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 9B — Unauthenticated requests",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unauthenticated request rejected\", function () {",
+                  "",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/active/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "active",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 9C — Unauthenticated requests",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unauthenticated request rejected\", function () {",
+                  "",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\": \"interview\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{id}/update-status/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{id}",
+                "update-status",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 10 — Verify unsupported HTTP methods",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/summary/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "summary",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"john@example.com\",\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"password\": \"{{test_password}}\",\r\n    \"confirm_password\": \"{{test_password}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/register/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "auth",
+            "register",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"mismatch@example.com\",\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"password\": \"{{test_password}}\",\r\n    \"confirm_password\": \"{{mismatch_password}}\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/register/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "auth",
+            "register",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"john@example.com\",\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"password\": \"{{test_password}}\",\r\n    \"confirm_password\": \"{{test_password}}\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/register/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "auth",
+            "register",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"weak@example.com\",\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"password\": \"123\",\r\n    \"confirm_password\": \"123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/register/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "auth",
+            "register",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"invalid-email\",\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"password\": \"{{test_password}}\",\r\n    \"confirm_password\": \"{{test_password}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/register/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "auth",
+            "register",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"invalid-email\",\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"password\": \"{{test_password}}\",\r\n    \"confirm_password\": \"{{test_password}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/register/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "auth",
+            "register",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login API test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "if (pm.response.code === 200) {",
+              "",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.environment.set(",
+              "        \"access_token\",",
+              "        response.access",
+              "    );",
+              "",
+              "    pm.environment.set(",
+              "        \"refresh_token\",",
+              "        response.refresh",
+              "    );",
+              "}",
+              "",
+              "pm.test(\"Login successful\", function () {",
+              "",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"john@example.com\",\r\n    \"password\": \"{{test_password}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/login/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "auth",
+            "login",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid Credential Test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "if (pm.response.code === 200) {",
+              "",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.environment.set(",
+              "        \"access_token\",",
+              "        response.access",
+              "    );",
+              "",
+              "    pm.environment.set(",
+              "        \"refresh_token\",",
+              "        response.refresh",
+              "    );",
+              "}",
+              "",
+              "pm.test(\"Login successful\", function () {",
+              "",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"john@example.com\",\r\n    \"password\": \"{{invalid_password}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Protected current user API test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "if (pm.response.code === 200) {",
+              "",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.environment.set(",
+              "        \"access_token\",",
+              "        response.access",
+              "    );",
+              "",
+              "    pm.environment.set(",
+              "        \"refresh_token\",",
+              "        response.refresh",
+              "    );",
+              "}",
+              "",
+              "pm.test(\"Login successful\", function () {",
+              "",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"john@example.com\",\r\n    \"password\": \"{{test_password}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/me/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "me",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Test w/o Authentication",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "if (pm.response.code === 200) {",
+              "",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.environment.set(",
+              "        \"access_token\",",
+              "        response.access",
+              "    );",
+              "",
+              "    pm.environment.set(",
+              "        \"refresh_token\",",
+              "        response.refresh",
+              "    );",
+              "}",
+              "",
+              "pm.test(\"Login successful\", function () {",
+              "",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"john@example.com\",\r\n    \"password\": \"{{test_password}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/me/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "me",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "refresh-tokenAPI test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "if (pm.response.code === 200) {",
+              "",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.environment.set(",
+              "        \"access_token\",",
+              "        response.access",
+              "    );",
+              "",
+              "    if (response.refresh) {",
+              "",
+              "        pm.environment.set(",
+              "            \"refresh_token\",",
+              "            response.refresh",
+              "        );",
+              "    }",
+              "}",
+              "",
+              "pm.test(\"Token refresh successful\", function () {",
+              "",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"refresh\": \"{{refresh_token}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/refresh/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "refresh",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Logout API test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "",
+              "    // Temporarily preserve the old token for testing",
+              "    pm.environment.set(",
+              "        \"blacklisted_refresh_token\",",
+              "        pm.environment.get(\"refresh_token\")",
+              "    );",
+              "",
+              "    // Remove active authentication tokens",
+              "    pm.environment.unset(\"access_token\");",
+              "    pm.environment.unset(\"refresh_token\");",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"refresh\": \"{{refresh_token}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/logout/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "logout",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Retrieve User Profile Test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Profile retrieved successfully\", function () {",
+              "",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains profile data\", function () {",
+              "",
+              "    const data = pm.response.json();",
+              "",
+              "    pm.expect(data).to.have.property(\"email\");",
+              "",
+              "    pm.expect(data).to.have.property(\"profile\");",
+              "",
+              "    pm.expect(data.profile).to.have.property(\"skills\");",
+              "",
+              "    pm.expect(data.profile).to.have.property(",
+              "        \"target_role\"",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"Sensitive fields are not exposed\", function () {",
+              "",
+              "    const data = pm.response.json();",
+              "",
+              "    pm.expect(data).not.to.have.property(\"password\");",
+              "",
+              "    pm.expect(data).not.to.have.property(\"is_superuser\");",
+              "",
+              "    pm.expect(data).not.to.have.property(\"is_staff\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/profile/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "profile",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Profile API test",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n    \"first_name\": \"Kshitij\",\r\n    \"last_name\": \"Kulkarni\",\r\n    \"profile\": {\r\n        \"phone_number\": \"+91 98765 43210\",\r\n        \"location\": \"Bengaluru, India\",\r\n        \"education\": \"B.E. CSE (AIML)\",\r\n        \"skills\": \"Python, Django, SQL, React, REST API\",\r\n        \"experience_years\": 0,\r\n        \"target_role\": \"Python Full Stack Developer\",\r\n        \"linkedin_url\": \"\",\r\n        \"github_url\": \"https://github.com/kshitij-kulkarni-17\"\r\n    }\r\n}\r\n  ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/profile/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "profile",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Partial Update Test",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"profile\": {\r\n        \"target_role\": \"Python Backend Developer\"\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/profile/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "profile",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

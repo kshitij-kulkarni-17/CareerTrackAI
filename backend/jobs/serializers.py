@@ -53,6 +53,8 @@ class JobApplicationSerializer(serializers.ModelSerializer):
             "currency",
             "applied_date",
             "application_deadline",
+            "interview_date",
+            "follow_up_date",
             "notes",
             "created_at",
             "updated_at",

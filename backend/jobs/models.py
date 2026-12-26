@@ -62,6 +62,7 @@ class JobApplication(models.Model):
         EUR = "EUR", "Euro"
         GBP = "GBP", "British Pound"
 
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -154,6 +155,18 @@ class JobApplication(models.Model):
     application_deadline = models.DateField(
         null=True,
         blank=True
+    )
+
+    interview_date = models.DateField(
+        null=True,
+        blank=True,
+        help_text="Scheduled interview date"
+    )
+
+    follow_up_date = models.DateField(
+        null=True,
+        blank=True,
+        help_text="Scheduled follow-up date"
     )
 
     notes = models.TextField(

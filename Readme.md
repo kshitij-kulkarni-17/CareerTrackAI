@@ -394,3 +394,77 @@ Application summary statistics are calculated using Django ORM conditional aggre
 - Total automated tests: 132
 
 The next development phase will introduce advanced filtering, searching, ordering and pagination.
+
+
+### Day 9 — Advanced Filtering, Search, Ordering and Pagination
+
+- Integrated django-filter with Django REST Framework.
+- Implemented JobApplicationFilter using FilterSet.
+- Added structured filtering by status, priority, work mode, employment type and source.
+- Implemented case-insensitive company, job title and location filters.
+- Added salary and date range filtering.
+- Implemented custom boolean filters for interviews, follow-ups and active applications.
+- Added multi-field text searching using SearchFilter.
+- Implemented stable ordering with an explicit primary key tie-breaker.
+- Added page-number pagination with configurable page size.
+- Restricted filtering to collection-level actions.
+- Preserved JWT authentication and user-specific queryset isolation.
+- Updated existing CRUD tests for paginated responses.
+- Added 31 automated tests covering filters, search, ordering, pagination, validation, security and query efficiency.
+
+#### Supported Query Parameters
+
+| Parameter | Description |
+|---|---|
+| status | Filter by application status |
+| priority | Filter by application priority |
+| work_mode | Filter by work mode |
+| employment_type | Filter by employment type |
+| source | Filter by application source |
+| company | Partial company name match |
+| job_title | Partial job title match |
+| location | Partial location match |
+| min_salary | Minimum recorded salary |
+| max_salary | Maximum recorded salary |
+| applied_from | Application date lower boundary |
+| applied_to | Application date upper boundary |
+| interview_from | Interview date lower boundary |
+| interview_to | Interview date upper boundary |
+| has_interview | Filter by interview date availability |
+| has_follow_up | Filter by follow-up date availability |
+| is_active | Filter active or inactive applications |
+| search | Search across application text fields |
+| ordering | Sort results using permitted fields |
+| page | Requested page number |
+| page_size | Number of records per page |
+
+#### Pagination Configuration
+
+- Default page size: 10
+- Maximum page size: 100
+- Pagination type: PageNumberPagination
+- Response fields: count, next, previous and results
+
+#### Example API Request
+
+GET /api/jobs/?status=applied&priority=high&search=python&ordering=-created_at&page=1&page_size=10
+
+#### Security and Performance
+
+- All application queries remain scoped to the authenticated user.
+- Client-controlled parameters cannot override resource ownership.
+- Filtering and ordering are performed through database QuerySets.
+- Paginated collection responses retrieve only the requested page.
+- Summary statistics remain independent of collection filters.
+- Detail endpoints remain unaffected by collection query parameters.
+
+#### Automated Testing
+
+- Core and account tests: 56
+- Job application model tests: 20
+- Job application CRUD API tests: 32
+- ViewSet and permission tests: 24
+- Filtering and pagination tests: 31
+- Total automated tests: 163
+
+The next development phase will introduce application status history, audit tracking and backend regression verification.

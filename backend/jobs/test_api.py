@@ -355,6 +355,11 @@ class JobApplicationAPITests(APITestCase):
         )
 
         self.assertEqual(
+            response.data["count"],
+            1
+        )
+
+        self.assertEqual(
             len(self.get_results(response)),
             1
         )

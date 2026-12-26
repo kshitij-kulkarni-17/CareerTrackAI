@@ -14,6 +14,21 @@ from .serializers import (
 )
 
 
+from django_filters.rest_framework import (
+    DjangoFilterBackend,
+)
+
+from rest_framework.filters import SearchFilter
+
+from .filters import (
+    JobApplicationFilter,
+    StableOrderingFilter,
+)
+
+from .pagination import JobApplicationPagination
+
+
+
 class JobApplicationViewSet(viewsets.ModelViewSet):
 
     serializer_class = JobApplicationSerializer
@@ -23,11 +38,64 @@ class JobApplicationViewSet(viewsets.ModelViewSet):
         IsOwner,
     ]
 
+     # Filtering backends
+
+    filter_backends = [
+        DjangoFilterBackend,
+        SearchFilter,
+        StableOrderingFilter,
+    ]
+
+    filterset_class = JobApplicationFilter
+
+     # Search configuration
+
+    search_fields = [
+        "company_name",
+        "job_title",
+        "job_description",
+        "location",
+    ]
+
+     # Ordering configuration
+
+    ordering_fields = [
+        "company_name",
+        "job_title",
+        "salary_min",
+        "salary_max",
+        "applied_date",
+        "interview_date",
+        "follow_up_date",
+        "created_at",
+        "updated_at",
+        "id",
+    ]
+
+    ordering = [
+        "-created_at",
+        "-pk",
+    ]
+
+    # Pagination configuration
+
+    pagination_class = JobApplicationPagination
+
     def get_queryset(self):
 
         return JobApplication.objects.filter(
             user=self.request.user
         ).order_by("-created_at", "-pk")
+
+    def filter_queryset(self, queryset):
+
+        if self.action in ("list", "active"):
+
+            return super().filter_queryset(
+                queryset
+            )
+
+        return queryset
 
     def perform_create(self, serializer):
 
