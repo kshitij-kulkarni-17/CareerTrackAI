@@ -2,7 +2,9 @@
 from django.utils import timezone
 from rest_framework import serializers
 
-from .models import JobApplication
+from .models import (
+    JobApplication,JobStatusHistory,
+)
 
 
 class JobApplicationSerializer(serializers.ModelSerializer):
@@ -147,3 +149,42 @@ class JobStatusUpdateSerializer(
                 "required": True
             }
         }
+
+
+class JobStatusHistorySerializer(serializers.ModelSerializer):
+
+    previous_status_display = serializers.CharField(
+        source="get_previous_status_display",
+        read_only=True,
+        allow_null=True
+    )
+
+    new_status_display = serializers.CharField(
+        source="get_new_status_display",
+        read_only=True
+
+    )
+
+    changed_by = serializers.IntegerField(
+        source="changed_by_id",
+        read_only=True,
+        allow_null=True
+    )
+
+    class Meta:
+
+        model = JobStatusHistory
+
+        fields = [
+            "id",
+            "job_application",
+            "previous_status",
+            "previous_status_display",
+            "new_status",
+            "new_status_display",
+            "changed_by",   
+            "changed_at",
+        ]
+
+
+        read_only_fields = fields

@@ -11,6 +11,7 @@ from .permissions import IsOwner
 from .serializers import (
     JobApplicationSerializer,
     JobStatusUpdateSerializer,
+    JobStatusHistorySerializer,
 )
 
 
@@ -26,6 +27,8 @@ from .filters import (
 )
 
 from .pagination import JobApplicationPagination
+
+from .services import JobApplicationService
 
 
 
@@ -99,9 +102,19 @@ class JobApplicationViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
 
-        serializer.save(
+        JobApplicationService.create_application(
+            serializer=serializer,
             user=self.request.user
         )
+
+
+    def perform_update(self,serializer):
+
+        JobApplicationService.update_application(
+            serializer=serializer,
+            user=self.request.user
+        )
+
 
     def get_serializer_class(self):
 
@@ -231,7 +244,10 @@ class JobApplicationViewSet(viewsets.ModelViewSet):
             raise_exception=True
         )
 
-        serializer.save()
+        self.perform_update(serializer)
+
+        job.refresh_from_db()
+
 
         response_serializer = (
             JobApplicationSerializer(
@@ -242,5 +258,40 @@ class JobApplicationViewSet(viewsets.ModelViewSet):
 
         return Response(
             response_serializer.data,
+            status=status.HTTP_200_OK
+        )
+
+   
+    @action(
+        detail=True,
+        methods=["get"],
+        url_path="history"
+    )
+    def history(self, request, pk=None):
+
+        job = self.get_object()
+
+        queryset = job.status_history.all()
+
+        page = self.paginate_queryset(queryset)
+
+        if page is not None:
+
+            serializer = JobStatusHistorySerializer(
+                page,
+                many=True
+            )
+
+            return self.get_paginated_response(
+                serializer.data
+            )
+
+        serializer = JobStatusHistorySerializer(
+            queryset,
+            many=True
+        )
+
+        return Response(
+            serializer.data,
             status=status.HTTP_200_OK
         )

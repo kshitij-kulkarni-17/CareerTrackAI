@@ -224,6 +224,8 @@
             },
             "url": {
               "raw": "{{base_url}}/api/auth/profile/",
+
+      
               "host": [
                 "{{base_url}}"
               ],
@@ -247,7 +249,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\": \"changed@example.com\",\r\n    \"is_staff\": true,\r\n    \"is_superuser\": true,\r\n    \"password\": \"{{unauthorized_password}}\",\r\n    \"id\": 9999\r\n}",
+              "raw": "{\r\n    \"email\": \"changed@example.com\",\r\n    \"is_staff\": true,\r\n    \"is_superuser\": true,\r\n    \"password\": \"\",\r\n    \"id\": 9999\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2470,14 +2472,553 @@
                 }
               },
               "response": []
+            }
+          ]
+        },
+        {
+          "name": "Application History and Audit Tracking",
+          "item": [
+            {
+              "name": "Test 1 — Create an application with initial history",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Application created successfully\", function () {",
+                      "",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "",
+                      "if (pm.response.code === 201) {",
+                      "",
+                      "    const job = pm.response.json();",
+                      "",
+                      "    pm.environment.set(",
+                      "        \"history_job_id\",",
+                      "        job.id",
+                      "    );",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"company_name\": \"History Test Company\",\r\n    \"job_title\": \"Python Backend Developer\",\r\n    \"job_description\": \"Develop Django REST APIs.\",\r\n    \"location\": \"Bengaluru\",\r\n    \"work_mode\": \"hybrid\",\r\n    \"status\": \"saved\",\r\n    \"priority\": \"high\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    ""
+                  ]
+                }
+              },
+              "response": []
             },
             {
-              "name": "New Request",
+              "name": "Test 2 — Verify initial history",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Initial history record exists\", function () {",
+                      "",
+                      "    pm.response.to.have.status(200);",
+                      "",
+                      "    const data = pm.response.json();",
+                      "",
+                      "    pm.expect(data.count).to.eql(1);",
+                      "",
+                      "    pm.expect(",
+                      "        data.results[0].previous_status",
+                      "    ).to.eql(null);",
+                      "",
+                      "    pm.expect(",
+                      "        data.results[0].new_status",
+                      "    ).to.eql(\"saved\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{history_job_id}}/history/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{history_job_id}}",
+                    "history",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 3 — Change status through PATCH",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Application status updated\", function () {",
+                      "",
+                      "    pm.response.to.have.status(200);",
+                      "",
+                      "    pm.expect(",
+                      "        pm.response.json().status",
+                      "    ).to.eql(\"applied\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"applied\",\r\n    \"applied_date\": \"2026-12-26\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{history_job_id}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{history_job_id}}",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 4 — Verify status transition",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status transition recorded\", function () {",
+                      "",
+                      "    pm.response.to.have.status(200);",
+                      "",
+                      "    const data = pm.response.json();",
+                      "",
+                      "    pm.expect(data.count).to.eql(2);",
+                      "",
+                      "    const latest = data.results[0];",
+                      "",
+                      "    pm.expect(",
+                      "        latest.previous_status",
+                      "    ).to.eql(\"saved\");",
+                      "",
+                      "    pm.expect(",
+                      "        latest.new_status",
+                      "    ).to.eql(\"applied\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{history_job_id}}/history/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{history_job_id}}",
+                    "history",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 5 — Update a non-status field",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"notes\": \"Follow up with the recruiter.\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{history_job_id}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{history_job_id}}",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 6 — Submit the same status",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"applied\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{history_job_id}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{history_job_id}}",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 7 — Use the dedicated status action",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"shortlisted\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{history_job_id}}/update-status/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{history_job_id}}",
+                    "update-status",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 8 — Verify invalid status handling",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"invalid_status\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{history_job_id}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{history_job_id}}",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 9 — Verify history pagination",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"History pagination works\", function () {",
+                      "",
+                      "    pm.response.to.have.status(200);",
+                      "",
+                      "    const data = pm.response.json();",
+                      "",
+                      "    pm.expect(data.count).to.eql(3);",
+                      "",
+                      "    pm.expect(",
+                      "        data.results.length",
+                      "    ).to.eql(2);",
+                      "",
+                      "    pm.expect(data.next).to.not.eql(null);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{history_job_id}}/history/?page_size=2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{history_job_id}}",
+                    "history",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "page_size",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 10 — Attempt to create history manually",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"previous_status\": \"shortlisted\",\r\n    \"new_status\": \"accepted\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{history_job_id}}/history/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{history_job_id}}",
+                    "history",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 11 — Cross-user access",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{second_access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/jobs/{{history_job_id}}/history/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{history_job_id}}",
+                    "history",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Test 12 — Unauthenticated access",
               "request": {
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": ""
+                  "raw": "{{base_url}}/api/jobs/{{history_job_id}}/history/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{history_job_id}}",
+                    "history",
+                    ""
+                  ]
                 }
               },
               "response": []
@@ -2946,10 +3487,28 @@
         {
           "name": "Test 10A — Register Second User",
           "request": {
-            "method": "GET",
+            "method": "POST",
             "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"seconduser@example.com\",\r\n    \"first_name\": \"Second\",\r\n    \"last_name\": \"User\",\r\n    \"password\": \"{{second_user_password}}\",\r\n    \"confirm_password\": \"{{second_user_password}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
-              "raw": ""
+              "raw": "{{base_url}}/api/auth/register/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register",
+                ""
+              ]
             }
           },
           "response": []
@@ -4036,13 +4595,13 @@
       ]
     },
     {
-      "name": "New Request",
+      "name": "Register Request",
       "request": {
         "method": "POST",
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"email\": \"john@example.com\",\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"password\": \"{{test_password}}\",\r\n    \"confirm_password\": \"{{test_password}}\"\r\n}",
+          "raw": "{\r\n    \"email\": \"john@example.com\",\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"password\": {{test_password}},\r\n    \"confirm_password\": \"{{test_password}}\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -4277,7 +4836,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"email\": \"john@example.com\",\r\n    \"password\": \"{{test_password}}\"\r\n}",
+          "raw": "{\r\n    \"email\": \"john@example.com\",\r\n    \"password\": {{test_password}}\r\n}",
           "options": {
             "raw": {
               "language": "json"

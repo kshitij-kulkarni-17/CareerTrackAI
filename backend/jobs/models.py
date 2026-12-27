@@ -260,3 +260,65 @@ class JobApplication(models.Model):
 
         return f"{self.job_title} at {self.company_name}"
 
+class JobStatusHistory(models.Model):
+    job_application = models.ForeignKey(
+        JobApplication,
+        on_delete=models.CASCADE,
+        related_name="status_history"
+    )
+
+    previous_status = models.CharField(
+        max_length=JobApplication._meta.get_field("status").max_length,
+        choices=JobApplication._meta.get_field("status").choices,
+        null = True,
+        blank = True
+    )
+
+    new_status = models.CharField( 
+        max_length = JobApplication._meta.get_field("status").max_length,choices=JobApplication._meta.get_field("status").choices
+
+    )
+
+    changed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="job_status_changes"
+    )
+
+    changed_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    class Meta:
+
+        ordering = ["-changed_at","-pk"]
+        verbose_name = "Job Status History"
+        verbose_name_plural = "Job Status Histories"
+
+        indexes = [
+            models.Index(
+                fields=["job_application","changed_at","-id"],
+                name="job_hist_app_time_idx"
+            )
+        ]
+
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    Q(previous_status__isnull=True)
+                    | ~Q(previous_status=F("new_status"))
+                ),
+                name="job_hist_status_changed"
+            )
+        ]
+
+    def __str__(self):
+
+        previous = self.previous_status or "Initial"
+
+        return(
+            f"{self.job_application.company_name}: "
+            f"{previous} -> {self.new_status}"
+        )

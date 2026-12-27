@@ -1,7 +1,7 @@
 
 from django.contrib import admin
 
-from .models import JobApplication
+from .models import JobApplication,JobStatusHistory
 
 
 @admin.register(JobApplication)
@@ -42,6 +42,7 @@ class JobApplicationAdmin(admin.ModelAdmin):
     )
 
     readonly_fields = (
+        "status",
         "created_at",
         "updated_at",
     )
@@ -122,3 +123,58 @@ class JobApplicationAdmin(admin.ModelAdmin):
         ),
     )
 
+
+@admin.register(JobStatusHistory)
+class JobStatusHistoryAdmin(admin.ModelAdmin):
+    list_display = [
+        "id",
+        "job_application",
+        "previous_status",
+        "new_status",
+        "changed_by",
+        "changed_at",
+    ]
+
+    list_filter = [
+        "previous_status",
+        "new_status",
+        "changed_at",
+    ]
+
+    search_fields = [
+        "job_application__company_name",
+        "job_application__job_title",
+        "changed_by__email",
+
+    ]
+
+    read_only_fields = [
+        "job_application",
+        "previous_status",
+        "new_status",
+        "changed_by",
+        "changed_at",
+    ]
+
+    list_select_related = [
+        "job_application",
+        "changed_by",
+    ]
+
+    ordering = [
+        "changed_at",
+        "-pk"
+    ]
+
+    def has_add_permission(self,request):
+
+        return False
+
+    def has_change_permission(
+            self,request,obj=None
+    ):
+        return False
+
+    def has_delete_permission(self,request,obj=None):
+        return False
+    
