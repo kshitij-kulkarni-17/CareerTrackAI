@@ -35,3 +35,21 @@ Thumbs.db
 # Postman workspace files
 .postman/
 postman/
+
+# Frontend dependencies
+frontend/node_modules/
+
+# Frontend build output
+frontend/dist/
+frontend/dist-ssr/
+
+# Frontend environment files
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Frontend logs
+frontend/*.log
+
+# Frontend test coverage
+frontend/coverage/
