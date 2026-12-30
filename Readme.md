@@ -37,7 +37,7 @@ Currently under development.
 
 Kshitij Kulkarni
 
-Day 2 – Custom User Model and Profile Management
+### Day 2 – Custom User Model and Profile Management
 
 Objective
 
@@ -155,7 +155,6 @@ Django admin customization
 
 Automated unit testing
 
-Day 2 Progress
 
 Create accounts application
 
