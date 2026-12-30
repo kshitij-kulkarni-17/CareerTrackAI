@@ -577,3 +577,45 @@ npm run preview
 - Frontend: Manual component, search, filtering, responsive layout and production build verification.
 
 The frontend currently uses mock data. Backend API integration and authentication will be implemented in subsequent development phases.
+
+
+### Day 12 — React Router and Responsive Application Layout
+
+- Installed React Router DOM and Lucide React.
+- Configured BrowserRouter and centralized application routing.
+- Implemented declarative routing using Routes and Route.
+- Implemented nested routes, index routes and wildcard routes.
+- Created a reusable application layout using Outlet.
+- Implemented a responsive desktop sidebar and mobile navigation drawer.
+- Added active navigation highlighting using NavLink.
+- Implemented dynamic navbar breadcrumbs using useLocation.
+- Centralized navigation configuration.
+- Created reusable PageHeader and PlaceholderPage components.
+- Added placeholder pages for Applications, Resumes, AI Matching, Analytics, Profile and Settings.
+- Implemented a custom 404 page with dashboard navigation.
+- Refactored the existing dashboard to use the shared application layout.
+- Preserved dashboard statistics, search and filtering functionality.
+- Verified responsive navigation, keyboard accessibility and browser history behavior.
+- Verified ESLint, production build and backend regression tests.
+
+#### Frontend Routes
+
+| Route | Page |
+|---|---|
+| `/` | Redirect to Dashboard |
+| `/dashboard` | Dashboard |
+| `/applications` | Job Applications |
+| `/resumes` | Resume Management |
+| `/ai-matching` | AI Resume Matching |
+| `/analytics` | Analytics |
+| `/profile` | User Profile |
+| `/settings` | Application Settings |
+| `*` | Page Not Found |
+
+#### Testing
+
+- Backend automated tests: 188
+- Frontend: 27 manual routing and regression checks.
+- ESLint and production build verification.
+
+Authentication and live backend API integration will be implemented in subsequent development phases.
