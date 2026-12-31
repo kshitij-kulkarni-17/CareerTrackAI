@@ -6,6 +6,10 @@ import {
 } from "react-router-dom";
 
 import AppLayout from "../layouts/AppLayout";
+import AuthLayout from "../layouts/AuthLayout";
+
+import Login from "../pages/auth/Login";
+import Register from "../pages/auth/Register";
 
 import Dashboard from "../pages/Dashboard";
 import Applications from "../pages/Applications";
@@ -20,11 +24,25 @@ function AppRoutes() {
   return (
     <Routes>
 
-      {/* Shared application layout */}
+      {/* Authentication layout */}
+
+      <Route element={<AuthLayout />}>
+
+        <Route
+          path="login"
+          element={<Login />}
+        />
+
+        <Route
+          path="register"
+          element={<Register />}
+        />
+
+      </Route>
+
+      {/* Main application layout */}
 
       <Route element={<AppLayout />}>
-
-        {/* Default route */}
 
         <Route
           index
@@ -36,56 +54,40 @@ function AppRoutes() {
           }
         />
 
-        {/* Dashboard */}
-
         <Route
           path="dashboard"
           element={<Dashboard />}
         />
-
-        {/* Job applications */}
 
         <Route
           path="applications"
           element={<Applications />}
         />
 
-        {/* Resume management */}
-
         <Route
           path="resumes"
           element={<Resumes />}
         />
-
-        {/* AI resume matching */}
 
         <Route
           path="ai-matching"
           element={<AIMatching />}
         />
 
-        {/* Analytics */}
-
         <Route
           path="analytics"
           element={<Analytics />}
         />
-
-        {/* User profile */}
 
         <Route
           path="profile"
           element={<Profile />}
         />
 
-        {/* Application settings */}
-
         <Route
           path="settings"
           element={<Settings />}
         />
-
-        {/* Unknown routes */}
 
         <Route
           path="*"

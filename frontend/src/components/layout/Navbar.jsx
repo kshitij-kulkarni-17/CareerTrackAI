@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import {
   Menu,
   ChevronRight,
-  UserRound,
+  LogIn,
 } from "lucide-react";
 
 import { NAVIGATION_ITEMS } from "../../constants/navigation";
@@ -75,31 +75,24 @@ function Navbar({ onMenuClick }) {
       {/* Right section */}
 
       <Link
-        to="/profile"
-        aria-label="View profile"
-        className="flex shrink-0 items-center gap-3 rounded-lg p-1.5 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-teal-500"
+        to="/login"
+        className="
+          inline-flex shrink-0 items-center gap-2
+          rounded-lg bg-teal-700 px-4 py-2
+          text-sm font-medium text-white
+          transition-colors hover:bg-teal-800
+          focus-visible:ring-2
+          focus-visible:ring-teal-500
+          focus-visible:ring-offset-2
+        "
       >
 
-        <div className="hidden text-right sm:block">
+        <LogIn
+          size={17}
+          aria-hidden="true"
+        />
 
-          <p className="text-sm font-semibold text-slate-800">
-            Guest User
-          </p>
-
-          <p className="text-xs text-slate-500">
-            Demo Workspace
-          </p>
-
-        </div>
-
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-100 text-teal-700">
-
-          <UserRound
-            size={19}
-            aria-hidden="true"
-          />
-
-        </div>
+      Sign In
 
       </Link>
 
